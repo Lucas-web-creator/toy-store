@@ -1,0 +1,85 @@
+/* ==========================================================================
+   DESIGN TOKENS & RESET GLOBAL (variables.css)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. PALETA DE CORES (UI/UX - TOY STORE)
+     ------------------------------------------------------------------------ */
+  /* Cores Principais */
+  --color-primary: #2563eb;       /* Azul vibrante - Ações primárias e CTAs */
+  --color-primary-hover: #1d4ed8; /* Azul escuro - Estado de hover */
+  --color-primary-dark: #1e3a8a;  /* Azul marinho - Topbar e footer */
+  --color-primary-light: #eff6ff; /* Azul bem claro - Fundos e destaques */
+
+  /* Cores Secundárias & Destaques */
+  --color-secondary: #f59e0b;     /* Amarelo/Laranja - Badges, estrelas, ofertas */
+  --color-secondary-hover: #d97706;
+  --color-accent: #ef4444;        /* Vermelho - Badge do carrinho, alertas */
+
+  /* Neutros & Superfícies */
+  --color-bg: #f8f9fa;            /* Off-white - Fundo da página (reduz cansaço visual) */
+  --color-surface: #ffffff;       /* Branco puro - Cards, headers e modais */
+  --color-border: #e5e7eb;        /* Cinza claro - Linhas de divisão e bordas */
+  --color-border-hover: #d1d5db;
+
+  /* Tipografia & Contraste */
+  --color-text-dark: #111827;     /* Títulos (quase preto para alto contraste) */
+  --color-text: #374151;          /* Texto de corpo */
+  --color-text-muted: #6b7280;    /* Textos secundários e tags */
+
+  /* ------------------------------------------------------------------------
+     2. TIPOGRAFIA & HIERARQUIA
+     ------------------------------------------------------------------------ */
+  --font-primary: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.875rem;  /* 14px */
+  --font-size-md: 1rem;      /* 16px */
+  --font-size-lg: 1.125rem;  /* 18px */
+  --font-size-xl: 1.25rem;   /* 20px */
+  --font-size-2xl: 1.75rem;  /* 28px */
+  --font-size-3xl: 2.5rem;   /* 40px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* ------------------------------------------------------------------------
+     3. ESPAÇAMENTOS, BORDAS & ELEVAÇÃO (SOMBRAS)
+     ------------------------------------------------------------------------ */
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Sombras (Depth / Elevation) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-drawer: -4px 0 25px rgba(0, 0, 0, 0.15);
+
+  /* Transições de UX */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-bounce: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset Global de Box Sizing & Suavização */
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

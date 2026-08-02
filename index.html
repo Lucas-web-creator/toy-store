@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToyStore - A Sua Loja de Brinquedos e Diversão</title>
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <p>🚚 Frete Grátis para compras acima de R$ 199,00!</p>
+      <div class="top-bar-links">
+        <a href="#atendimento">Atendimento</a>
+        <a href="#lojas">Nossas Lojas</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER PRINCIPAL -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#" class="logo">Toy<span>Store</span></a>
+      
+      <div class="search-box">
+        <input type="search" id="search-input" placeholder="O que seu pequeno procura hoje?" aria-label="Buscar brinquedo">
+        <button class="search-btn" aria-label="Pesquisar">🔍</button>
+      </div>
+
+      <div class="header-actions">
+        <button id="cart-toggle-btn" class="cart-btn" aria-label="Abrir carrinho">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-label">Carrinho</span>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="hero-tag">Nova Coleção 2026</span>
+        <h1>Onde a imaginação não tem limites!</h1>
+        <p>Explore centenas de brinquedos educativos, jogos de tabuleiro e personagens favoritos com entrega rápida.</p>
+        <a href="#produtos" class="btn-primary">Ver Ofertas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS EM DESTAQUE (CARDS RÁPIDOS) -->
+  <section class="featured-categories container">
+    <h2 class="section-title">Navegue por Categoria</h2>
+    <div class="categories-grid">
+      <button class="category-card" data-category="educativos">
+        <span class="category-icon">🧩</span>
+        <span>Educativos</span>
+      </button>
+      <button class="category-card" data-category="tabuleiro">
+        <span class="category-icon">🎲</span>
+        <span>Tabuleiro</span>
+      </button>
+      <button class="category-card" data-category="figures">
+        <span class="category-icon">🦸‍♂️</span>
+        <span>Action Figures</span>
+      </button>
+      <button class="category-card" data-category="pelucias">
+        <span class="category-icon">🧸</span>
+        <span>Pelúcias</span>
+      </button>
+      <button class="category-card" data-category="carrinhos">
+        <span class="category-icon">🏎️</span>
+        <span>Veículos</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN LAYOUT (FILTROS + PRODUCTS GRID) -->
+  <main class="container main-layout" id="produtos">
+    
+    <!-- BARRA LATERAL DE FILTROS AVANÇADOS -->
+    <aside class="filters-sidebar">
+      <div class="sidebar-header">
+        <h2>Filtros</h2>
+        <button id="clear-filters-btn" class="btn-link">Limpar</button>
+      </div>
+      
+      <!-- Categoria -->
+      <div class="filter-group">
+        <h3>Categoria</h3>
+        <ul class="filter-list" id="category-filters">
+          <li><button class="filter-btn active" data-category="all">Todas as Categorias</button></li>
+          <li><button class="filter-btn" data-category="educativos">Educativos</button></li>
+          <li><button class="filter-btn" data-category="tabuleiro">Jogos de Tabuleiro</button></li>
+          <li><button class="filter-btn" data-category="figures">Action Figures</button></li>
+          <li><button class="filter-btn" data-category="pelucias">Pelúcias</button></li>
+          <li><button class="filter-btn" data-category="carrinhos">Veículos & Carrinhos</button></li>
+        </ul>
+      </div>
+
+      <!-- Faixa Etária -->
+      <div class="filter-group">
+        <h3>Faixa Etária</h3>
+        <select id="age-filter" aria-label="Filtrar por faixa etária">
+          <option value="all">Todas as idades</option>
+          <option value="0-2">0 a 2 anos (Bebês)</option>
+          <option value="3-5">3 a 5 anos (Primeira Infância)</option>
+          <option value="6-8">6 a 8 anos (Crianças)</option>
+          <option value="9+">9+ anos (Infanto-Juvenil)</option>
+        </select>
+      </div>
+
+      <!-- Faixa de Preço -->
+      <div class="filter-group">
+        <h3>Preço Máximo</h3>
+        <div class="price-range">
+          <input type="range" id="price-filter" min="20" max="500" step="10" value="500">
+          <div class="price-values">
+            <span>Até: <strong id="price-value">R$ 500,00</strong></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- SEÇÃO PRINCIPAL DE PRODUTOS -->
+    <section class="products-section">
+      <div class="products-header">
+        <span id="products-count">Exibindo 0 produtos</span>
+        
+        <div class="sort-box">
+          <label for="sort-select">Ordenar por:</label>
+          <select id="sort-select">
+            <option value="relevance">Mais Relevantes</option>
+            <option value="price-asc">Menor Preço</option>
+            <option value="price-desc">Maior Preço</option>
+            <option value="rating">Melhor Avaliados</option>
+          </select>
+        </div>
+      </div>
+      
+      <div id="products-grid" class="products-grid">
+        <!-- Cards de produtos injetados via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DIFERENCIAIS / TRUST BADGES -->
+  <section class="trust-section">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <span class="trust-icon">🚀</span>
+        <div>
+          <h4>Entrega Rápida</h4>
+          <p>Enviamos para todo o Brasil</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">💳</span>
+        <div>
+          <h4>Até 10x sem juros</h4>
+          <p>No cartão de crédito</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">🛡️</span>
+        <div>
+          <h4>Compra Segura</h4>
+          <p>Certificados de segurança ativados</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">🔄</span>
+        <div>
+          <h4>Troca Fácil</h4>
+          <p>Até 30 dias após a compra</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="container newsletter-content">
+      <h2>Ganhe R$ 20 na primeira compra!</h2>
+      <p>Cadastre seu e-mail para receber novidades e cupons exclusivos.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Digite seu e-mail principal" required>
+        <button type="submit" class="btn-primary">Cadastrar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER COMPLETO -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#" class="logo">Toy<span>Store</span></a>
+        <p>A maior loja especializada em brinquedos que estimulam o desenvolvimento, a criatividade e a diversão.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#">Categorias</a></li>
+          <li><a href="#">Lançamentos</a></li>
+          <li><a href="#">Promoções</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ajuda & Suporte</h4>
+        <ul>
+          <li><a href="#">Acompanhar Pedido</a></li>
+          <li><a href="#">Política de Entrega</a></li>
+          <li><a href="#">Trocas e Devoluções</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Formas de Pagamento</h4>
+        <p class="payment-methods">💳 Pix • Boleto • Cartões de Crédito</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom container">
+      <p>&copy; 2026 ToyStore - Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- CARRINHO LATERAL (DRAWER) -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Seu Carrinho</h2>
+      <button id="cart-close-btn" class="close-btn" aria-label="Fechar carrinho">&times;</button>
+    </div>
+
+    <div id="cart-items" class="cart-items">
+      <!-- Itens do carrinho via JS -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div class="summary-line">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">R$ 0,00</span>
+        </div>
+        <div class="summary-line total">
+          <span>Total:</span>
+          <strong id="cart-total-price">R$ 0,00</strong>
+        </div>
+      </div>
+      <button id="checkout-btn" class="btn-primary btn-block">Finalizar Compra</button>
+    </div>
+  </aside>
+
+  <!-- SCRIPTS -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
